@@ -1,0 +1,1969 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Design System — Grêmio Construção
+   Indie/MPB/Chico Buarque Collage Aesthetic
+   ============================================================ */
+
+@theme {
+  /* === CORES — Paleta Expressiva Collage === */
+  /* Base: papel envelhecido, creme, bege */
+  --color-paper: #fdf8f0;           /* fundo principal — papel envelhecido quente */
+  --color-paper-dark: #f3ebe0;      /* cards, faixas — papel mais escuro */
+  --color-paper-darker: #e8dfd0;    /* hover, bordas */
+  --color-cream: #fff8f2;           /* creme do header (SVG Hero+Header) */
+  --color-cream-edge: #ffe4c9;      /* borda rasgada creme */
+  --color-ink: #1a1a1a;             /* texto principal — preto suave (não puro) */
+  --color-ink-soft: #3d3d3d;        /* texto secundário */
+  --color-ink-muted: #6b6b6b;       /* texto muted, placeholders */
+
+  /* Cores de destaque — vibrantes, expressivas */
+  --color-mustard: #c9a227;         /* amarelo envelhecido/mostarda */
+  --color-mustard-deep: #a6851f;
+  --color-mustard-light: #e8c54a;
+
+  --color-terracotta: #c95836;      /* tijolo/terracota — identidade original mantida */
+  --color-terracotta-deep: #a84528;
+  --color-orange: #e8662a;          /* laranja vibrante — primária do hero */
+  --color-orange-deep: #c94f1a;     /* laranja hover/ativo */
+
+  --color-paper-highlight: #ffe4c9; /* tira rasgada creme — highlight "constrói" */
+
+  --color-magenta: #d6336c;         /* rosa vibrante/magenta */
+  --color-magenta-deep: #b02656;
+  --color-magenta-light: #f0689c;
+
+  --color-lime: #a4c639;            /* verde-limão */
+  --color-lime-deep: #8ab02e;
+  --color-lime-light: #c8e05a;
+
+  --color-blue: #2a7fd4;            /* azul profundo */
+  --color-blue-deep: #1e68b3;
+  --color-blue-light: #5aa3e8;
+  --color-blue-pale: #d6e8f7;       /* azul claro/pálido */
+
+  /* Neutros funcionais */
+  --color-white: #ffffff;
+  --color-black: #0d0d0d;
+  --color-line: rgba(26, 26, 26, 0.15);   /* bordas sutis sobre papel */
+  --color-line-strong: rgba(26, 26, 26, 0.3);
+
+  /* Rodapé — permanece escuro */
+  --color-footer-bg: #0f0f0f;
+  --color-footer-border: rgba(255, 255, 255, 0.08);
+  --color-footer-text: rgba(255, 255, 255, 0.7);
+  --color-footer-text-strong: #ffffff;
+
+  /* === TIPOGRAFIA === */
+  /* Abril Fatface — editorial serif dramática (headlines) */
+  --font-display: "Abril Fatface", Georgia, serif;
+  /* Bebas Neue — condensada forte (subheads, UI, labels) */
+  --font-condensed: "Bebas Neue", "Oswald", sans-serif;
+  /* Fonte de corpo — legível, neutra, complementa as expressivas */
+  --font-body: "DM Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  /* Manuscrita — para detalhes, assinaturas, anotações */
+  --font-handwritten: "Caveat", cursive;
+  /* Grotesco pesado — headline do hero (Archivo Black) */
+  --font-heavy: "Archivo Black", "Arial Black", Impact, sans-serif;
+
+  /* Tamanhos de tipo fluidos (clamp) */
+  --text-display-xl: clamp(3.5rem, 8vw, 7rem);
+  --text-display-lg: clamp(2.5rem, 5vw, 4.5rem);
+  --text-display-md: clamp(2rem, 4vw, 3.5rem);
+  --text-display-sm: clamp(1.5rem, 3vw, 2.5rem);
+  --text-heading-xl: clamp(1.75rem, 3.5vw, 2.5rem);
+  --text-heading-lg: clamp(1.5rem, 3vw, 2rem);
+  --text-heading-md: clamp(1.25rem, 2.5vw, 1.5rem);
+  --text-heading-sm: clamp(1.125rem, 2vw, 1.25rem);
+  --text-body-lg: clamp(1.125rem, 2vw, 1.25rem);
+  --text-body: clamp(1rem, 1.5vw, 1.125rem);
+  --text-body-sm: clamp(0.875rem, 1.25vw, 1rem);
+  --text-caption: clamp(0.75rem, 1vw, 0.875rem);
+  --text-micro: clamp(0.625rem, 0.875vw, 0.75rem);
+
+  /* Espaçamento */
+  --space-section: clamp(4rem, 10vw, 8rem);
+  --space-section-sm: clamp(2.5rem, 6vw, 4rem);
+  --space-gap-lg: clamp(2rem, 4vw, 3rem);
+  --space-gap-md: clamp(1.5rem, 3vw, 2rem);
+  --space-gap-sm: clamp(1rem, 2vw, 1.5rem);
+
+  /* Raios — orgânicos, não perfeitos */
+  --radius-organic: 1.5rem;
+  --radius-organic-lg: 2.5rem;
+  --radius-organic-xl: 4rem;
+  --radius-pill: 9999px;
+  --radius-poster: 4px;             /* botões/cards estilo pôster — cantos leves */
+
+  /* Sombras — profundidade de papel/collage */
+  --shadow-paper: 0 4px 20px -4px rgba(26, 26, 26, 0.08), 0 1px 4px -2px rgba(26, 26, 26, 0.06);
+  --shadow-paper-lg: 0 12px 40px -12px rgba(26, 26, 26, 0.12), 0 4px 16px -4px rgba(26, 26, 26, 0.08);
+  --shadow-lifted: 0 20px 60px -20px rgba(26, 26, 26, 0.15), 0 8px 24px -8px rgba(26, 26, 26, 0.1);
+  --shadow-glow-mustard: 0 0 60px -10px rgba(201, 162, 39, 0.4);
+  --shadow-glow-magenta: 0 0 60px -10px rgba(214, 51, 108, 0.35);
+  --shadow-glow-terracotta: 0 0 60px -10px rgba(201, 88, 54, 0.4);
+
+  /* Z-index */
+  --z-bg: 0;
+  --z-base: 1;
+  --z-content: 10;
+  --z-sticky: 50;
+  --z-modal: 100;
+  --z-toast: 200;
+}
+
+/* ============================================================
+   BASE LAYER
+   ============================================================ */
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    /* Evita rolagem horizontal em telas pequenas (decorações off-canvas) */
+    overflow-x: clip;
+  }
+
+  /* Seleção de texto */
+  ::selection {
+    background-color: var(--color-magenta);
+    color: var(--color-white);
+  }
+  ::-moz-selection {
+    background-color: var(--color-magenta);
+    color: var(--color-white);
+  }
+
+  /* Scrollbar — estilo collage */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper);
+    border-left: 1px solid var(--color-line);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-mustard), var(--color-terracotta));
+    border-radius: 9999px;
+    border: 3px solid var(--color-paper);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-mustard-deep), var(--color-terracotta-deep));
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--color-paper);
+  }
+
+  /* Foco visível acessível */
+  :focus-visible {
+    outline: 2px solid var(--color-magenta);
+    outline-offset: 3px;
+  }
+
+  /* Tipografia base para headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+
+  h1 { font-size: var(--text-display-xl); }
+  h2 { font-size: var(--text-display-lg); }
+  h3 { font-size: var(--text-heading-xl); }
+  h4 { font-size: var(--text-heading-lg); }
+  h5 { font-size: var(--text-heading-md); }
+  h6 { font-size: var(--text-heading-sm); }
+
+  /* Classe utilitária para fonte condensada */
+  .font-condensed {
+    font-family: var(--font-condensed);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Classe utilitária para fonte manuscrita */
+  .font-handwritten {
+    font-family: var(--font-handwritten);
+    font-weight: 400;
+  }
+}
+
+/* ============================================================
+   UTILITÁRIOS PERSONALIZADOS — COLLAGE AESTHETIC
+   ============================================================ */
+
+@layer utilities {
+  /* --- Texturas de Base --- */
+
+  /* Grão de filme / ruído sutil */
+  .bg-grain {
+    position: relative;
+  }
+  .bg-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 256px 256px;
+    mix-blend-mode: overlay;
+  }
+
+  /* Halftone (retícula) — pattern SVG */
+  .bg-halftone {
+    position: relative;
+  }
+  .bg-halftone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='3.5' fill='%231a1a1a'/%3E%3C/svg%3E");
+    background-size: 20px 20px;
+    mix-blend-mode: multiply;
+  }
+
+  /* Halftone colorido — para áreas de destaque */
+  .bg-halftone-color {
+    position: relative;
+  }
+  .bg-halftone-color::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23d6336c'/%3E%3C/svg%3E");
+    background-size: 24px 24px;
+    mix-blend-mode: screen;
+  }
+
+  /* Textura de papel rasgado / xerox — máscara irregular */
+  .mask-torn {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath fill='black' d='M0,0 L400,0 L400,180 Q350,190 300,200 Q250,210 200,200 Q150,190 100,200 Q50,210 0,200 Z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Cpath fill='black' d='M0,0 L400,0 L400,180 Q350,190 300,200 Q250,210 200,200 Q150,190 100,200 Q50,210 0,200 Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: cover;
+    mask-size: cover;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+  }
+
+  /* Borda irregular / recorte manual */
+  .border-torn {
+    position: relative;
+  }
+  .border-torn::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-line);
+    clip-path: polygon(
+      0% 0%,
+      100% 0%,
+      100% calc(100% - 8px),
+      calc(100% - 12px) 100%,
+      0% 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Tira rasgada creme — highlight de palavra (estilo "constrói" do hero) */
+  .torn-highlight {
+    position: relative;
+    z-index: 1;
+  }
+  .torn-highlight::after {
+    content: "";
+    position: absolute;
+    bottom: 0.15em;
+    left: -0.1em;
+    right: -0.1em;
+    height: 0.45em;
+    background: var(--color-paper-highlight);
+    clip-path: polygon(
+      0% 15%,
+      5% 0%,
+      15% 5%,
+      30% 0%,
+      40% 10%,
+      55% 0%,
+      65% 8%,
+      80% 0%,
+      90% 6%,
+      100% 0%,
+      100% 100%,
+      85% 95%,
+      70% 100%,
+      55% 92%,
+      40% 100%,
+      25% 95%,
+      10% 100%,
+      0% 90%
+    );
+    z-index: -1;
+    transform: rotate(-1.5deg);
+    pointer-events: none;
+  }
+
+  /* Bloco-pôster com rasgo — fundo laranja + bordas creme (usa torn-bg.svg) */
+  .poster-block {
+    position: relative;
+    background: var(--color-orange);
+  }
+  .poster-block::before,
+  .poster-block::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--color-paper-highlight);
+    mask-image: url("/hero/torn-bg.svg");
+    mask-size: cover;
+    mask-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .poster-block::before {
+    top: -30px;
+    mask-position: top;
+  }
+  .poster-block::after {
+    bottom: -30px;
+    mask-position: bottom;
+    transform: rotate(180deg);
+  }
+
+  /* Recorte estilo collage — sombra + rotação sutil */
+  .cutout {
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.18);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .cutout:hover {
+    transform: translateY(-4px) rotate(0.5deg);
+    box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.22);
+  }
+
+  /* Camada parallax — CSS scroll-driven */
+  .parallax-layer {
+    will-change: transform;
+    animation: parallaxMove linear;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  @keyframes parallaxMove {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, var(--parallax-depth, 20px), 0); }
+  }
+
+  /* Fita adesiva / tape — para collage */
+  .tape-top {
+    position: relative;
+  }
+  .tape-top::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Tape diagonal (canto) */
+  .tape-corner {
+    position: relative;
+  }
+  .tape-corner::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,0.25) 50%);
+    clip-path: polygon(0 0, 100% 0, 100% 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Rabisco / underline hand-drawn */
+  .scribble-underline {
+    position: relative;
+  }
+  .scribble-underline::after {
+    content: "";
+    position: absolute;
+    bottom: 0.15em;
+    left: 0;
+    right: 0;
+    height: 0.18em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath fill='none' stroke='%23d6336c' stroke-width='2' stroke-linecap='round' d='M0,10 Q25,5 50,12 Q75,18 100,10 Q125,5 150,12 Q175,18 200,10'/%3E%3C/svg%3E");
+    background-size: 200px 20px;
+    background-repeat: repeat-x;
+    background-position: 0 center;
+    pointer-events: none;
+    opacity: 0.7;
+  }
+
+  /* Carimbo / stamp effect */
+  .stamp {
+    position: relative;
+    border: 2px solid currentColor;
+    border-radius: 4px;
+  }
+  .stamp::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border: 2px solid currentColor;
+    border-radius: 6px;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* --- Gradientes Expressivos --- */
+
+  /* Gradient mesh orgânico — fundo hero/sections */
+  .bg-mesh {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(201, 162, 39, 0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 70%, rgba(214, 51, 108, 0.14) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 50% at 50% 50%, rgba(164, 198, 57, 0.1) 0%, transparent 50%),
+      var(--color-paper);
+  }
+
+  /* Gradient de vinil / disco */
+  .bg-vinyl {
+    background:
+      repeating-conic-gradient(
+        from 0deg,
+        var(--color-black) 0deg,
+        var(--color-black) 1.5deg,
+        var(--color-ink) 1.5deg,
+        var(--color-ink) 3deg
+      );
+    border-radius: 50%;
+  }
+
+  /* Gradient radial spotlight — para fotos */
+  .bg-spotlight {
+    background: radial-gradient(ellipse at center, transparent 40%, rgba(26, 26, 26, 0.6) 100%);
+  }
+
+  /* Grade de fundo (referência ao "projeto/construção") */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgba(26, 26, 26, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 26, 26, 0.06) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  /* Brilho radial para o hero */
+  .bg-glow {
+    background: radial-gradient(
+      circle at center,
+      rgba(232, 102, 42, 0.18) 0%,
+      rgba(201, 88, 54, 0.08) 40%,
+      transparent 70%
+    );
+  }
+
+  /* Máscara que esmaece a grade nas bordas */
+  .mask-fade {
+    -webkit-mask-image: radial-gradient(
+      ellipse at center,
+      black 30%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+
+  /* --- Animações de Entrada / Scroll --- */
+
+  /* Fade up escalonado */
+  .animate-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Fade in simples */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* Slide in from left */
+  .animate-slide-left {
+    animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+  @keyframes slideLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Slide in from right */
+  .animate-slide-right {
+    animation: slideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+  }
+  @keyframes slideRight {
+    from {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Scale in (pop) */
+  .animate-pop {
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+  }
+  @keyframes popIn {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Flutuação suave */
+  .float-gentle {
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+  @keyframes floatGentle {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-8px) rotate(0.5deg); }
+    50% { transform: translateY(0) rotate(0deg); }
+    75% { transform: translateY(6px) rotate(-0.5deg); }
+  }
+
+  /* Stagger delay utilities */
+  .delay-1 { animation-delay: 100ms; }
+  .delay-2 { animation-delay: 200ms; }
+  .delay-3 { animation-delay: 300ms; }
+  .delay-4 { animation-delay: 400ms; }
+  .delay-5 { animation-delay: 500ms; }
+  .delay-6 { animation-delay: 600ms; }
+  .delay-7 { animation-delay: 700ms; }
+  .delay-8 { animation-delay: 800ms; }
+
+  /* --- Scroll-driven animations (CSS nativo) --- */
+  .scroll-fade-up {
+    animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+
+  .scroll-slide-left {
+    animation: slideLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  .scroll-slide-right {
+    animation: slideRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 35%;
+  }
+
+  .scroll-scale {
+    animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  /* --- Utilitários de Layout Collage --- */
+
+  /* Container principal — max-width generoso */
+  .container-collage {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem; /* 1152px */
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  /* Grid assimétrico para collage */
+  .grid-collage {
+    display: grid;
+    gap: clamp(1rem, 2.5vw, 2rem);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .grid-collage {
+      grid-template-columns: repeat(12, 1fr);
+    }
+  }
+
+  /* Overlap negativo — elementos se sobrepõem */
+  .overlap-negative {
+    margin-top: clamp(-2rem, -5vw, -4rem);
+    z-index: var(--z-content);
+  }
+
+  /* Foto estilo polaroid / instantânea */
+  .photo-polaroid {
+    position: relative;
+    background: var(--color-white);
+    padding: clamp(0.75rem, 1.5vw, 1rem) clamp(0.75rem, 1.5vw, 1rem) clamp(2rem, 4vw, 3rem);
+    box-shadow: var(--shadow-paper-lg);
+    transform: rotate(var(--rotate, -2deg));
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  }
+  .photo-polaroid:hover {
+    transform: rotate(var(--rotate-hover, 0deg)) scale(1.02);
+    box-shadow: var(--shadow-lifted);
+    z-index: var(--z-sticky);
+  }
+
+  /* Legenda polaroid */
+  .polaroid-caption {
+    font-family: var(--font-handwritten);
+    font-size: var(--text-body-sm);
+    color: var(--color-ink-soft);
+    text-align: center;
+    margin-top: 0.5rem;
+    line-height: 1.4;
+  }
+
+  /* Elemento flutuante / decorativo - rotação aleatória */
+  .rotate-random {
+    transform: rotate(var(--angle, -3deg));
+  }
+
+  /* --- Estados Interativos --- */
+
+  /* Hover lift — para cards, botões, fotos */
+  .hover-lift {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lifted);
+  }
+
+  /* Hover glow colorido */
+  .hover-glow-mustard:hover {
+    box-shadow: var(--shadow-glow-mustard);
+  }
+  .hover-glow-magenta:hover {
+    box-shadow: var(--shadow-glow-magenta);
+  }
+  .hover-glow-terracotta:hover {
+    box-shadow: var(--shadow-glow-terracotta);
+  }
+
+  /* Botão estilo collage — fita, carimbo, recorte */
+  .btn-collage {
+    position: relative;
+    font-family: var(--font-condensed);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.875rem 2rem;
+    border: 2px solid currentColor;
+    border-radius: var(--radius-poster);
+    background: var(--color-paper);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .btn-collage:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px -4px rgba(26, 26, 26, 0.15);
+  }
+  .btn-collage:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  /* Botão primário — terracota */
+  .btn-primary {
+    color: var(--color-terracotta);
+    border-color: var(--color-terracotta);
+    border-radius: var(--radius-poster);
+  }
+  .btn-primary:hover {
+    background: var(--color-terracotta);
+    color: var(--color-white);
+  }
+
+  /* Botão secundário — magenta */
+  .btn-secondary {
+    color: var(--color-magenta);
+    border-color: var(--color-magenta);
+    border-radius: var(--radius-poster);
+  }
+  .btn-secondary:hover {
+    background: var(--color-magenta);
+    color: var(--color-white);
+  }
+
+  /* Botão pôster — tinta sobre papel */
+  .btn-poster {
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    border-radius: var(--radius-poster);
+  }
+  .btn-poster:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Botão pôster outline — papel sobre tinta */
+  .btn-poster-outline {
+    color: var(--color-ink);
+    border-color: var(--color-ink);
+    background: var(--color-paper);
+    border-radius: var(--radius-poster);
+  }
+  .btn-poster-outline:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  /* Botão outline — mostarda */
+  .btn-accent {
+    color: var(--color-mustard);
+    border-color: var(--color-mustard);
+  }
+  .btn-accent:hover {
+    background: var(--color-mustard);
+    color: var(--color-ink);
+  }
+
+  /* Botão ghost */
+  .btn-ghost {
+    color: var(--color-ink-soft);
+    border-color: transparent;
+    background: transparent;
+    padding: 0.75rem 1.5rem;
+  }
+  .btn-ghost:hover {
+    color: var(--color-ink);
+    background: var(--color-paper-darker);
+  }
+
+  /* --- Badge / Tag estilo collage --- */
+  .badge-collage {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-condensed);
+    font-size: var(--text-micro);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.375rem 1rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--radius-pill);
+    background: var(--color-paper);
+    white-space: nowrap;
+  }
+
+  /* --- Card estilo collage --- */
+  .card-collage {
+    position: relative;
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-organic);
+    box-shadow: var(--shadow-paper);
+    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: hidden;
+  }
+  .card-collage:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-paper-lg);
+    transform: translateY(-2px);
+  }
+
+  /* Card com fita adesiva no topo */
+  .card-taped {
+    position: relative;
+  }
+  .card-taped::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 60px;
+    height: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0.1));
+    border-radius: 2px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* --- Input estilo collage --- */
+  .input-collage {
+    width: 100%;
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    color: var(--color-ink);
+    background: var(--color-white);
+    border: 1.5px solid var(--color-line);
+    border-radius: var(--radius-organic);
+    padding: 0.875rem 1.25rem;
+    transition: all 0.2s ease;
+  }
+  .input-collage::placeholder {
+    color: var(--color-ink-muted);
+    font-family: var(--font-handwritten);
+  }
+  .input-collage:focus {
+    outline: none;
+    border-color: var(--color-magenta);
+    box-shadow: 0 0 0 4px rgba(214, 51, 108, 0.15);
+  }
+  .input-collage:hover:not(:focus) {
+    border-color: var(--color-line-strong);
+  }
+
+  /* --- Select estilo collage --- */
+  .select-collage {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1rem;
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+
+  /* Label estilo manuscrito */
+  .label-handwritten {
+    display: block;
+    font-family: var(--font-handwritten);
+    font-size: var(--text-body-sm);
+    color: var(--color-ink-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  /* --- Divisórias decorativas --- */
+  .divider-collage {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-line), transparent);
+    border: none;
+    margin: 2rem 0;
+  }
+  .divider-collage::before {
+    content: "✂";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1rem;
+    color: var(--color-magenta);
+    background: var(--color-paper);
+    padding: 0 0.75rem;
+  }
+
+  /* Divisória com linha pontilhada */
+  .divider-dashed {
+    border: none;
+    border-top: 2px dashed var(--color-line);
+    margin: 2rem 0;
+    position: relative;
+  }
+  .divider-dashed::after {
+    content: "☙";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.25rem;
+    color: var(--color-mustard);
+    background: var(--color-paper);
+    padding: 0 1rem;
+  }
+}
+
+/* ============================================================
+   COMPONENTES ESPECÍFICOS — CLASSES PRONTAS
+   ============================================================ */
+
+/* Header sticky com blur papel */
+.header-collage {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  background: rgba(253, 248, 240, 0.88);
+  backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--color-line);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.header-collage.scrolled {
+  box-shadow: var(--shadow-paper);
+  border-color: var(--color-line-strong);
+}
+
+/* Footer escuro — mantido */
+.footer-collage {
+  background: var(--color-footer-bg);
+  border-top: 1px solid var(--color-footer-border);
+  color: var(--color-footer-text);
+}
+
+/* O hero vive em src/components/hero/hero-collage.css (CSS global).
+   Não redeclare .hero-collage aqui para não brigar com as camadas. */
+
+/* Section base */
+.section-collage {
+  position: relative;
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--color-line);
+}
+.section-collage:first-of-type {
+  border-top: none;
+}
+.section-collage--alt {
+  background: var(--color-paper-dark);
+}
+
+/* Hero → primeira seção: sem linha divisória e menos espaço vazio no desktop */
+.hero-collage + .section-collage {
+  border-top: none;
+}
+
+@media (min-width: 1025px) {
+  /* Os ~20% finais do canvas do hero são papel vazio; a seção sobe sobre
+     eles para o conteúdo começar logo abaixo da colagem. */
+  .hero-collage {
+    margin-bottom: -12.5vw;
+  }
+
+  .hero-collage + .section-collage {
+    padding-top: clamp(3rem, 4.5vw, 4.5rem);
+  }
+}
+
+/* Grid de stats */
+.stats-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--color-line);
+  padding-top: 1.5rem;
+}
+@media (max-width: 639px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+/* ============================================================
+   SEÇÕES EDITORIAIS — Passo a passo / Notícias / CTA final
+   ============================================================ */
+
+/* --- Passo a passo (Como funciona / O que enviar) --- */
+.step-list {
+  --step-gap: clamp(1.5rem, 4vw, 3rem);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-list__item {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding-right: var(--step-gap);
+}
+
+.step-list__item:last-child {
+  padding-right: 0;
+}
+
+/* Seta entre passos — linha fina desenhada, estilo diagrama de jornal */
+.step-list__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  right: calc(var(--step-gap) / 2 - clamp(0.55rem, 1.1vw, 0.95rem));
+  width: clamp(1.1rem, 2.2vw, 1.9rem);
+  height: 0.85rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 16' fill='none' stroke='%23c95836' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 8h28'/%3E%3Cpath d='M23 2l6 6-6 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.step-item__number {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid var(--color-terracotta);
+  border-radius: 9999px;
+  background: var(--color-paper);
+  color: var(--color-terracotta);
+  font-family: var(--font-condensed);
+  font-size: 1.375rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  box-shadow: 3px 3px 0 rgba(201, 88, 54, 0.16);
+}
+
+.section-collage--alt .step-item__number {
+  background: var(--color-paper-dark);
+}
+
+.step-item__body {
+  max-width: 26ch;
+}
+
+.step-item__title {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.0625rem, 1.5vw, 1.3rem);
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.step-item__text {
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--color-ink) 58%, transparent);
+}
+
+@media (max-width: 700px) {
+  .step-list {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .step-list__item {
+    flex: none;
+    padding-right: 0;
+  }
+
+  .step-item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+  }
+
+  .step-item__body {
+    max-width: none;
+  }
+
+  .step-item__title {
+    margin-top: 0.15rem;
+  }
+
+  /* Seta gira 90° e aponta para o próximo passo abaixo */
+  .step-list__item:not(:last-child)::after {
+    top: auto;
+    right: auto;
+    bottom: -1.55rem;
+    left: 1.15rem;
+    width: 1rem;
+    height: 1rem;
+    transform: rotate(90deg);
+  }
+}
+
+/* --- O que enviar: tipos de manifestação (links para /enviar?tipo=...) --- */
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.875rem, 1.5vw, 1.25rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.type-card {
+  --type-color: var(--color-terracotta);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-organic);
+  box-shadow: var(--shadow-paper);
+  text-decoration: none;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.type-card:hover,
+.type-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-paper-lg);
+}
+
+.type-card--other {
+  border-style: dashed;
+  background: var(--color-paper-dark);
+}
+
+.type-card__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1.5px solid currentColor;
+  border-radius: 0.75rem;
+  background: var(--color-paper-darker);
+  color: var(--type-color);
+}
+
+.type-card--other .type-card__icon {
+  color: var(--color-ink-muted);
+}
+
+.type-card__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.type-card__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--color-ink);
+  transition: color 0.25s ease;
+}
+
+.type-card:hover .type-card__title,
+.type-card:focus-visible .type-card__title {
+  color: var(--type-color);
+}
+
+.type-card--other:hover .type-card__title,
+.type-card--other:focus-visible .type-card__title {
+  color: var(--color-ink);
+}
+
+.type-card__text {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.type-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.85rem;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+  transition:
+    gap 0.2s ease,
+    color 0.2s ease;
+}
+
+.type-card:hover .type-card__cta,
+.type-card:focus-visible .type-card__cta {
+  gap: 0.55rem;
+  color: var(--color-orange);
+}
+
+@media (max-width: 1024px) {
+  .type-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .type-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Notícias: mini-jornal --- */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-paper);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-paper-lg);
+}
+
+.news-card__thumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1.5px solid var(--color-line);
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(201, 162, 39, 0.18), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(26, 26, 26, 0.05) 0 1px,
+      transparent 1px 7px
+    ),
+    var(--color-paper-dark);
+}
+
+.news-card__tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  transform: rotate(-3deg);
+  background: var(--color-paper);
+}
+
+.news-card__icon {
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-terracotta);
+  opacity: 0.75;
+  stroke-width: 1.25;
+}
+
+.news-card__index {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 1;
+  color: rgba(26, 26, 26, 0.08);
+}
+
+.news-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+}
+
+.news-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.news-card__title {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.news-card__excerpt {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-ink) 55%, transparent);
+}
+
+.news-card__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  padding: 0.9rem 0 0;
+  border: 0;
+  background: none;
+  text-decoration: none;
+  font-family: var(--font-condensed);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    gap 0.2s ease;
+}
+
+.news-card__more:hover {
+  color: var(--color-orange);
+  gap: 0.6rem;
+}
+
+@media (max-width: 700px) {
+  .news-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Modal da notícia --- */
+.news-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(15, 15, 15, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.news-modal__panel {
+  position: relative;
+  width: min(34rem, 100%);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-lifted);
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.news-modal__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid var(--color-line);
+  border-radius: 9999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.news-modal__close:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.news-modal__title {
+  margin-top: 0.9rem;
+  padding-right: 2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.news-modal__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.6rem;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+.news-modal__rule {
+  height: 1px;
+  margin: 1.1rem 0;
+  background: linear-gradient(90deg, var(--color-line-strong), transparent);
+}
+
+.news-modal__text {
+  font-size: 0.975rem;
+  line-height: 1.7;
+  color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+}
+
+.news-modal__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-poster);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-condensed);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.news-modal__action:hover {
+  opacity: 0.85;
+}
+
+/* --- CTA final: cartão de visita --- */
+.cta-section {
+  position: relative;
+  padding-block: var(--space-section);
+  border-top: 1px solid var(--color-line);
+}
+
+.cta-card {
+  position: relative;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.5rem, 5vw, 3rem);
+  text-align: center;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  box-shadow:
+    10px 10px 0 var(--color-paper-dark),
+    10px 10px 0 1.5px var(--color-line);
+  overflow: hidden;
+}
+
+/* Moldura interna pontilhada — cara de cartão impresso */
+.cta-card::after {
+  content: "";
+  position: absolute;
+  inset: 0.65rem;
+  border: 1px dashed var(--color-line);
+  pointer-events: none;
+}
+
+.cta-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-card__eyebrow {
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+.cta-card__title {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 4.5vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.cta-card__text {
+  max-width: 30rem;
+  margin: 1rem auto 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+
+.cta-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cta-card__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin-top: clamp(2rem, 5vw, 2.75rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cta-card__signature-name {
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  color: var(--color-terracotta);
+  transform: rotate(-3deg);
+}
+
+.cta-card__signature-role {
+  font-family: var(--font-condensed);
+  font-size: 0.6875rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
+}
+
+@media (max-width: 700px) {
+  .cta-card {
+    box-shadow:
+      6px 6px 0 var(--color-paper-dark),
+      6px 6px 0 1.5px var(--color-line);
+  }
+
+  .cta-card__actions {
+    flex-direction: column;
+  }
+
+  .cta-card__actions > * {
+    width: 100%;
+  }
+}
+
+/* ============================================================
+   PÁGINAS INTERNAS — Formulários e painel
+   ============================================================ */
+
+/* Estrutura de página com header/footer */
+.page-shell {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+.page-main {
+  flex: 1 1 auto;
+}
+
+/* Etiqueta pequena acima de títulos */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-terracotta);
+}
+
+/* Título editorial de página */
+.page-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+/* Painel de conteúdo (estático, sem hover) */
+.panel {
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-organic);
+  box-shadow: var(--shadow-paper);
+}
+.panel-muted {
+  background: var(--color-paper-dark);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-organic);
+}
+
+/* Labels e dicas de formulário */
+.field-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-family: var(--font-condensed);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+}
+.field-hint {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+}
+
+/* Input compacto para tabelas/busca do admin */
+.input-compact {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1.5px solid var(--color-line);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.input-compact::placeholder {
+  color: var(--color-ink-muted);
+}
+.input-compact:focus {
+  outline: none;
+  border-color: var(--color-terracotta);
+  box-shadow: 0 0 0 3px rgba(201, 88, 54, 0.15);
+}
+/* No mobile, 16px evita o zoom automático do iOS ao focar o campo */
+@media (max-width: 639px) {
+  .input-compact {
+    font-size: 1rem;
+    min-height: 2.75rem;
+  }
+}
+
+/* Select com seta customizada */
+.select-compact {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 0.9rem;
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+/* Campo de busca/filtro do painel — larguras só no desktop
+   (o CSS de .input-compact não está em @layer, então vence utilitários
+   do Tailwind como pl-9/sm:w-64; por isso as medidas ficam aqui) */
+.input-compact.input-search {
+  padding-left: 2.25rem;
+}
+@media (min-width: 640px) {
+  .input-compact.input-search {
+    width: 16rem;
+  }
+  .input-compact.input-status {
+    width: 11rem;
+  }
+}
+
+/* Barra de progresso horizontal (dashboard) */
+.meter {
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-paper-darker);
+}
+.meter__fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--color-terracotta);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Tabela editorial */
+.table-editorial {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.table-editorial thead th {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  font-family: var(--font-condensed);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  border-bottom: 1.5px solid var(--color-line);
+  white-space: nowrap;
+}
+.table-editorial tbody td {
+  padding: 0.85rem 0.9rem;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+.table-editorial tbody tr {
+  transition: background 0.15s ease;
+}
+.table-editorial tbody tr:hover {
+  background: color-mix(in srgb, var(--color-paper-dark) 65%, transparent);
+}
+.table-editorial tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Abas do painel */
+.tab-nav {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.tab-nav::-webkit-scrollbar {
+  display: none;
+}
+.tab-button {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0.85rem 0.25rem;
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 50%, transparent);
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+.tab-button:hover {
+  color: var(--color-ink);
+}
+.tab-button--active {
+  color: var(--color-terracotta);
+  border-bottom-color: var(--color-terracotta);
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 15, 15, 0.55);
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+.modal-panel {
+  width: min(46rem, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  border-radius: 0.75rem;
+  box-shadow: var(--shadow-lifted);
+  animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Mobile: o modal vira uma folha inferior (bottom sheet) */
+@media (max-width: 639px) {
+  .modal-overlay {
+    align-items: end;
+    justify-items: stretch;
+    padding: 0;
+  }
+  .modal-panel {
+    width: 100%;
+    max-height: 92dvh;
+    max-height: 92svh;
+    border-left: 0;
+    border-right: 0;
+    border-bottom: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: sheetIn 0.25s ease-out;
+  }
+}
+@keyframes sheetIn {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* ============================================================
+   PRINT STYLES
+   ============================================================ */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; color: black !important; }
+  .header-collage, .footer-collage { display: none !important; }
+  a { text-decoration: none; color: black; }
+}
+
+/* ============================================================
+   FORMULÁRIO DE MANIFESTAÇÃO — seletor de tipo em botões
+   Bloco próprio (.type-picker*) para não colidir com o
+   .type-grid/.type-card da seção "O que enviar" da landing.
+   ============================================================ */
+.type-picker {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.type-picker__option {
+  position: relative;
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.95rem 0.5rem;
+  text-align: center;
+  cursor: pointer;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-line);
+  border-radius: var(--radius-organic);
+  color: var(--color-ink-soft);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.type-picker__option:nth-child(4),
+.type-picker__option:nth-child(5) {
+  grid-column: span 3;
+}
+.type-picker__option:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-paper);
+  transform: translateY(-2px);
+}
+.type-picker__option:has(input:focus-visible) {
+  outline: 2px solid var(--color-magenta);
+  outline-offset: 2px;
+}
+.type-picker__icon {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+.type-picker__label {
+  font-family: var(--font-condensed);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.type-picker__check {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  color: var(--accent, var(--color-terracotta));
+}
+
+/* Cor de destaque por tipo */
+.type-picker__option[data-type="SUGESTAO"] { --accent: var(--color-mustard); }
+.type-picker__option[data-type="IDEIA"] { --accent: var(--color-lime); }
+.type-picker__option[data-type="RECLAMACAO"] { --accent: var(--color-magenta); }
+.type-picker__option[data-type="RELATO"] { --accent: var(--color-blue); }
+.type-picker__option[data-type="DEMANDA"] { --accent: var(--color-terracotta); }
+
+.type-picker__option.is-selected {
+  border-color: var(--accent, var(--color-terracotta));
+  border-width: 2px;
+  color: var(--color-ink);
+  background: color-mix(
+    in srgb,
+    var(--accent, var(--color-terracotta)) 9%,
+    var(--color-paper)
+  );
+  box-shadow: var(--shadow-paper);
+}
+.type-picker__option.is-selected .type-picker__icon {
+  color: var(--accent, var(--color-terracotta));
+}
+
+/* Mobile: mantém 3 + 2 compactando espaçamento, fonte e ícone */
+@media (max-width: 700px) {
+  .type-picker {
+    gap: 0.4rem;
+  }
+  .type-picker__option {
+    padding: 0.7rem 0.25rem;
+    gap: 0.35rem;
+  }
+  .type-picker__icon {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+  .type-picker__label {
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+  }
+}
