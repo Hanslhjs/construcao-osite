@@ -1,0 +1,988 @@
+/* ============================================================
+   Hero Collage v2 — CSS global (não é CSS Module)
+   ------------------------------------------------------------
+   Fonte da verdade: C:\Users\HanZ\Pictures\Hero+Header.svg
+   Canvas do SVG: 1440 x 1002 (header + hero juntos).
+
+   A colagem é uma "fase" (stage) com proporção fixa. Tudo dentro
+   dela usa cqw (1% da largura da fase), porque no SVG as duas
+   coordenadas são proporcionais à largura. Assim o desenho escala
+   como uma imagem, sem quebrar alinhamentos.
+
+   O header faz parte da fase: o bloco terracota sobe por trás do
+   creme e a partitura "invade" o header — é isso que dá a
+   sensação de colagem.
+
+   IMPORTANTE: a regra "*.css" em next.config.ts faz o Turbopack
+   tratar todo .css como CSS comum; por isso usamos classes
+   globais prefixadas em vez de CSS Modules.
+   ============================================================ */
+
+.hero-collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 1002;
+  background: var(--color-paper);
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+/* Fase: no desktop ocupa o hero inteiro; no tablet vira fluxo. */
+.hero-collage__stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Wrapper da parte visual (fundo + colagem). No desktop cobre a fase
+   inteira; no tablet ganha proporção própria e o texto desce abaixo. */
+.hero-collage__visual {
+  position: absolute;
+  inset: 0;
+}
+
+/* ---------- Fundo: header creme + bloco terracota ---------- */
+.hero-collage__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("/hero/v2/hero-bg.svg") center / 100% 100% no-repeat;
+}
+
+/* ---------- Camadas da colagem ---------- */
+.hero-collage__art {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.hero-collage__layer {
+  position: absolute;
+  will-change: transform;
+}
+
+.hero-collage__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+/* Posições exatas do SVG (1440 x 1002) */
+
+.hero-collage__layer--ribbon {
+  left: -2.6439%;
+  top: 14.5709%;
+  width: 17.4190%;
+  aspect-ratio: 250.834 / 610.771;
+  z-index: 1;
+  transform-origin: 0 0;
+  transform: rotate(1.02522deg)
+    translate3d(0, calc(var(--scroll-y, 0) * 10px), 0);
+}
+
+.hero-collage__layer--megaphone {
+  left: 36.5276%;
+  top: 14.2375%;
+  width: 20.8528%;
+  aspect-ratio: 300.28 / 271.505;
+  z-index: 2;
+  transform-origin: 0 0;
+  transform: rotate(-3.56265deg)
+    translate3d(0, calc(var(--scroll-y, 0) * 15px), 0);
+}
+
+.hero-collage__layer--sheet {
+  left: 81.3730%;
+  top: 5.5890%;
+  width: 27.0976%;
+  aspect-ratio: 390.205 / 345.368;
+  z-index: 3;
+  transform-origin: 0 0;
+  transform: rotate(21.5338deg)
+    translate3d(0, calc(var(--scroll-y, 0) * 8px), 0);
+}
+
+/* A foto sépia é espelhada no SVG: matrix(-0.98, -0.19, -0.19, 0.98) */
+.hero-collage__layer--sepia {
+  left: 96.6861%;
+  top: 18.0800%;
+  width: 32.5694%;
+  aspect-ratio: 469 / 461.672;
+  z-index: 4;
+  transform-origin: 0 0;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 20px), 0)
+    matrix(-0.980503, -0.196504, -0.196504, 0.980503, 0, 0);
+}
+
+.hero-collage__layer--vinyl {
+  left: 70.3472%;
+  top: 39.9202%;
+  width: 34.0278%;
+  aspect-ratio: 490 / 272;
+  z-index: 5;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 5px), 0);
+}
+
+.hero-collage__layer--portrait {
+  left: 47.7081%;
+  top: 18.0639%;
+  width: 41.8750%;
+  aspect-ratio: 603 / 568;
+  z-index: 6;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 12px), 0);
+}
+
+.hero-collage__layer--paper {
+  left: 47.7778%;
+  top: 41.4172%;
+  width: 52.5000%;
+  aspect-ratio: 756 / 575;
+  z-index: 7;
+  transform: translate3d(0, calc(var(--scroll-y, 0) * 18px), 0);
+}
+
+/* ---------- Header integrado à colagem ---------- */
+/* Altura 111px no SVG = 7,71cqw. Conteúdo centrado em y≈55,5. */
+.hero-collage__header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 30;
+  height: 7.71cqw;
+}
+
+.hero-collage__logo {
+  position: absolute;
+  left: 12.33cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: block;
+  width: 18.83cqw; /* 271,2px do SVG */
+  text-decoration: none;
+}
+
+.hero-collage__logo-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-collage__nav {
+  position: absolute;
+  left: 45.35cqw; /* 653px */
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1.38cqw;
+}
+
+.hero-collage__nav-link {
+  position: relative;
+  font-family: var(--font-condensed);
+  font-size: 1.06cqw;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #676767;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.hero-collage__nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.45em;
+  height: 1.5px;
+  width: 0;
+  background: var(--color-magenta);
+  transition: width 0.25s ease;
+}
+
+.hero-collage__nav-link:hover,
+.hero-collage__nav-link:focus-visible {
+  color: #242424;
+}
+
+.hero-collage__nav-link:hover::after,
+.hero-collage__nav-link:focus-visible::after {
+  width: 100%;
+}
+
+.hero-collage__actions {
+  position: absolute;
+  right: 12.33cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.9cqw;
+}
+
+.hero-collage__header-cta {
+  position: relative;
+  font-family: var(--font-condensed);
+  font-size: 1.24cqw;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--color-magenta);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.hero-collage__header-cta::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.4em;
+  height: 1.5px;
+  width: 0;
+  background: var(--color-magenta);
+  transition: width 0.25s ease;
+}
+
+.hero-collage__header-cta:hover::after,
+.hero-collage__header-cta:focus-visible::after {
+  width: 100%;
+}
+
+.hero-collage__header-login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(36, 36, 36, 0.32);
+  transition: color 0.2s ease;
+}
+
+.hero-collage__header-login:hover,
+.hero-collage__header-login:focus-visible {
+  color: var(--color-magenta);
+}
+
+.hero-collage__lock {
+  width: 1.15cqw;
+  height: 1.15cqw;
+}
+
+.hero-collage__menu-btn {
+  display: none;
+  position: absolute;
+  right: 4cqw;
+  top: 50%;
+  transform: translateY(-50%);
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(36, 36, 36, 0.25);
+  background: rgba(255, 248, 242, 0.6);
+  color: #242424;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-collage__menu-btn:hover {
+  background: var(--color-cream);
+  border-color: #242424;
+}
+
+/* ---------- Conteúdo textual ---------- */
+.hero-collage__content {
+  position: absolute;
+  left: 6.875cqw; /* 99px */
+  top: 20.0cqw;
+  width: 36.5cqw;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* Archivo Black em 3,1cqw ≈ 44,6px: a linha 1 mede 27,6% da
+   largura, igual ao SVG (397px em 1440). */
+.hero-collage__headline {
+  margin: 0;
+  font-family: var(--font-heavy);
+  font-size: 3.1cqw;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: #242424;
+}
+
+.hero-collage__highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  color: var(--color-terracotta);
+  /* efeito gravado/esculpido no papel rasgado */
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.15) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0,0,0,0.15) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,0.3),
+    -1px -1px 0 rgba(0,0,0,0.2),
+    2px 2px 4px rgba(0,0,0,0.25);
+}
+
+/* Papel rasgado atrás de "Constrói" (image2 recortado do SVG).
+   Proporções do SVG: papel 238x73px para a palavra 198x41px. */
+.hero-collage__highlight::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5.33em;
+  height: 1.64em;
+  z-index: -1;
+  background: url("/hero/v2/image2-trim.webp") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%) rotate(-0.94deg)
+    translate(0.17em, 0.07em);
+  pointer-events: none;
+}
+
+.hero-collage__subheadline {
+  margin: 1.4cqw 0 0;
+  font-family: var(--font-body);
+  font-size: 1.17cqw;
+  line-height: 1.5;
+  color: var(--color-cream-edge);
+}
+
+.hero-collage__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.87cqw;
+  margin-top: 2.1cqw;
+}
+
+.hero-collage__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.47cqw;
+  padding: 0 2.08cqw;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-size: 0.95cqw;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.hero-collage__btn--primary {
+  background: var(--color-magenta);
+  color: #fff;
+  border: 1px solid var(--color-magenta);
+}
+
+.hero-collage__btn--primary:hover,
+.hero-collage__btn--primary:focus-visible {
+  background: var(--color-magenta-deep);
+  border-color: var(--color-magenta-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(214, 51, 108, 0.6);
+}
+
+.hero-collage__btn--secondary {
+  background: var(--color-orange);
+  color: #fff;
+  border: 1px solid #d4d4d4;
+}
+
+.hero-collage__btn--secondary:hover,
+.hero-collage__btn--secondary:focus-visible {
+  background: var(--color-orange-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(232, 102, 42, 0.6);
+}
+
+.hero-collage__signature {
+  display: flex;
+  align-items: center;
+  margin: 1.6cqw 0 0 8.02cqw;
+}
+
+.hero-collage__sig-text {
+  font-family: var(--font-handwritten);
+  font-size: 0.9cqw;
+  line-height: 1;
+  color: #eacfcf;
+}
+
+/* ============================================================
+   Menu mobile — fora do hero (fixed), para não ser cortado
+   ============================================================ */
+.hero-mobile-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.25rem 2rem;
+  background: var(--color-orange);
+  color: var(--color-paper);
+  overflow-y: auto;
+  animation: hero-menu-in 0.22s ease both;
+}
+
+/* Megaphone decorativo no canto do menu mobile */
+.hero-mobile-menu__megaphone {
+  position: absolute;
+  right: -8%;
+  bottom: -12%;
+  width: 34%;
+  opacity: 0.85;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.35));
+  pointer-events: none;
+}
+
+@keyframes hero-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-mobile-menu__top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(253, 248, 240, 0.3);
+}
+
+.hero-mobile-menu__logo {
+  width: 190px;
+  max-width: 55%;
+}
+
+.hero-mobile-menu__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-mobile-menu__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(253, 248, 240, 0.6);
+  background: rgba(253, 248, 240, 0.15);
+  color: var(--color-paper);
+  cursor: pointer;
+}
+
+.hero-mobile-menu__close:hover {
+  background: rgba(253, 248, 240, 0.28);
+}
+
+.hero-mobile-menu__nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.5rem;
+}
+
+.hero-mobile-menu__link {
+  padding: 0.9rem 0.25rem;
+  border-bottom: 1px dashed rgba(253, 248, 240, 0.25);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 6vw, 1.75rem);
+  color: var(--color-paper);
+  text-decoration: none;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.hero-mobile-menu__link:hover {
+  color: var(--color-cream);
+  padding-left: 0.6rem;
+}
+
+/* Mini Hero no rodapé do menu mobile */
+.hero-mobile-menu__mini-hero {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(253, 248, 240, 0.25);
+  text-align: center;
+}
+
+.hero-mobile-menu__mini-headline {
+  font-family: var(--font-heavy);
+  font-size: clamp(1.5rem, 7vw, 2.25rem);
+  line-height: 1.15;
+  color: var(--color-paper);
+  margin-bottom: 0.5rem;
+}
+
+.hero-mobile-menu__mini-highlight {
+  color: var(--color-cream);
+  background: linear-gradient(135deg,
+    rgba(255,255,255,0.2) 0%,
+    transparent 40%,
+    transparent 60%,
+    rgba(0,0,0,0.2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow:
+    1px 1px 0 rgba(255,255,255,0.3),
+    -1px -1px 0 rgba(0,0,0,0.2),
+    2px 2px 4px rgba(0,0,0,0.25);
+}
+
+.hero-mobile-menu__mini-subheadline {
+  font-size: 0.875rem;
+  color: rgba(253, 248, 240, 0.7);
+  margin-bottom: 1.25rem;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-mobile-menu__mini-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.hero-mobile-menu__mini-cta .hero-collage__btn {
+  width: 100%;
+  justify-content: center;
+  height: auto;
+  padding: 0.95rem 1.5rem;
+  font-size: 0.95rem;
+}
+
+.hero-mobile-menu__mini-cta .hero-collage__btn--primary {
+  background: var(--color-paper);
+  color: var(--color-orange);
+  border-color: var(--color-paper);
+}
+
+.hero-mobile-menu__mini-cta .hero-collage__btn--primary:hover {
+  background: var(--color-cream);
+}
+
+.hero-mobile-menu__mini-cta .hero-collage__btn--secondary {
+  background: rgba(253, 248, 240, 0.15);
+  color: var(--color-paper);
+  border-color: rgba(253, 248, 240, 0.6);
+}
+
+.hero-mobile-menu__mini-cta .hero-collage__btn--secondary:hover {
+  background: var(--color-paper);
+  color: var(--color-orange);
+}
+
+/* ============================================================
+   TABLET — 1024px e abaixo
+   A fase mantém a proporção do SVG e o conteúdo continua DENTRO
+   do bloco terracota, sobreposto à colagem (como no desktop).
+   ============================================================ */
+@media (max-width: 1024px) {
+  .hero-collage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-collage__stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+  }
+
+  .hero-collage__visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 1002;
+    overflow: hidden;
+  }
+
+  .hero-collage__nav,
+  .hero-collage__actions {
+    display: none;
+  }
+
+  .hero-collage__menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-collage__logo {
+    width: 22cqw;
+  }
+
+  /* Conteúdo sobreposto à colagem, dentro do terracota. */
+  .hero-collage__content {
+    position: absolute;
+    left: 6%;
+    top: 16%;
+    width: 40%;
+    z-index: 40;
+    padding: 0;
+    background: transparent;
+  }
+
+  .hero-collage__headline {
+    font-size: clamp(1.75rem, 4.2vw, 3rem);
+    line-height: 1.15;
+    color: var(--color-ink);
+  }
+
+  .hero-collage__subheadline {
+    margin-top: clamp(0.6rem, 1.5vw, 0.9rem);
+    max-width: none;
+    font-size: clamp(0.85rem, 1.9vw, 1.05rem);
+    line-height: 1.5;
+    color: var(--color-cream-edge);
+  }
+
+  .hero-collage__cta {
+    margin-top: clamp(0.9rem, 2.2vw, 1.4rem);
+    gap: clamp(0.5rem, 1.2vw, 0.8rem);
+  }
+
+  .hero-collage__btn {
+    height: auto;
+    padding: clamp(0.55rem, 1.4vw, 0.8rem) clamp(1rem, 2.4vw, 1.5rem);
+    font-size: clamp(0.75rem, 1.7vw, 0.9rem);
+  }
+
+  .hero-collage__signature {
+    margin: clamp(0.9rem, 2vw, 1.3rem) 0 0;
+  }
+
+  .hero-collage__sig-text {
+    font-size: clamp(0.8rem, 1.7vw, 1rem);
+    color: var(--color-cream-edge);
+  }
+}
+
+/* ============================================================
+   MOBILE — 700px e abaixo (arte de referência: 700 x 633)
+   Header creme em fluxo + bloco terracota com bordas rasgadas
+   (hero-mobile-bg.svg). Camadas e textos usam a geometria exata
+   do SVG: 1cqw = 7px na largura de 700px, então tudo escala
+   proporcionalmente como uma imagem.
+   ============================================================ */
+@media (max-width: 700px) {
+  .hero-collage {
+    display: block;
+    position: relative;
+    aspect-ratio: auto;
+    min-height: auto;
+    overflow: hidden;
+    background: var(--color-paper);
+  }
+
+  /* Header creme em fluxo, acima do hero (mantido) */
+  .hero-collage__header {
+    position: relative;
+    inset: auto;
+    height: auto;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0.85rem 1.15rem 1.6rem;
+    background: url("/hero/v2/header-cream.svg") top / 100% 100% no-repeat;
+    z-index: 50;
+  }
+
+  .hero-collage__logo {
+    position: static;
+    transform: none;
+    width: 52%;
+  }
+
+  .hero-collage__menu-btn {
+    position: static;
+    transform: none;
+    flex: none;
+    margin-top: 0.35rem;
+    background: rgba(255, 248, 242, 0.85);
+  }
+
+  /* Stage = bloco terracota 700x633 (bordas rasgadas no asset) */
+  .hero-collage__stage {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 700 / 633;
+    background: url("/hero/v2/hero-mobile-bg.svg") center / 100% 100%
+      no-repeat;
+    overflow: hidden;
+  }
+
+  /* Faixa de papel rasgado atrás de "Constrói": rect do SVG
+     (273, 64.7335) 350.991 x 151.694, rotate(-0.935983deg).
+     Fica abaixo das camadas decorativas (z 1) para que a partitura
+     do canto superior direito passe por cima dela, como na arte. */
+  .hero-collage__stage::before {
+    content: "";
+    position: absolute;
+    left: 39cqw; /* 273px */
+    top: 9.2476cqw; /* 64.7335px */
+    width: 50.1416cqw; /* 350.991px */
+    height: 21.6706cqw; /* 151.694px */
+    background: url("/hero/v2/image2.webp") center / 100% 100% no-repeat;
+    transform: rotate(-0.935983deg);
+    transform-origin: 0 0;
+    filter: drop-shadow(0 0.8571cqw 0.8571cqw rgba(0, 0, 0, 0.25));
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* A fase visual cobre o stage inteiro para as camadas (%) baterem
+     com o SVG de referência. */
+  .hero-collage__visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    height: auto;
+    overflow: visible;
+    background: none;
+  }
+
+  .hero-collage__bg {
+    display: none;
+  }
+
+  /* ---------- Camadas decorativas (geometria do SVG 700x633) ---------- */
+  .hero-collage__layer--ribbon,
+  .hero-collage__layer--sepia,
+  .hero-collage__layer--portrait {
+    display: none;
+  }
+
+  /* Megafone no topo esquerdo: matrix(-0.998, -0.062, -0.062, 0.998)
+     em (135.506, 26.578), 154.143 x 139.372 */
+  .hero-collage__layer--megaphone {
+    left: 19.358%;
+    top: 4.1988%;
+    width: 22.0204%;
+    aspect-ratio: 154.143 / 139.372;
+    z-index: 2;
+    transform-origin: 0 0;
+    transform: matrix(-0.998067, -0.06214, -0.06214, 0.998067, 0, 0);
+    filter: drop-shadow(0 0.8571cqw 0.8571cqw rgba(0, 0, 0, 0.25));
+  }
+
+  /* Partitura no topo direito: rotate(61.762deg) em (724.367, -6),
+     333.908 x 295.539. A rotação fica na imagem para que a sombra
+     (filter0_d: dy 6, blur 3) caia na vertical da página, como no SVG. */
+  .hero-collage__layer--sheet {
+    left: 103.481%;
+    top: -0.9479%;
+    width: 47.7011%;
+    aspect-ratio: 333.908 / 295.539;
+    z-index: 3;
+    transform: none;
+    filter: drop-shadow(0 0.8571cqw 0.8571cqw rgba(0, 0, 0, 0.25));
+  }
+
+  .hero-collage__layer--sheet .hero-collage__img {
+    transform: rotate(61.762deg);
+    transform-origin: 0 0;
+  }
+
+  /* Disco de vinil no canto inferior direito: 490 x 272 em (499, 377) */
+  .hero-collage__layer--vinyl {
+    left: 71.2857%;
+    top: 59.5577%;
+    width: 70%;
+    aspect-ratio: 490 / 272;
+    z-index: 5;
+    transform: none;
+    filter: drop-shadow(0 0.8571cqw 0.8571cqw rgba(0, 0, 0, 0.25));
+  }
+
+  /* Papel rasgado branco: 360 x 186 em (340, 485). O pattern do SVG
+     mostra apenas o topo da imagem (recorte), por isso o overflow. */
+  .hero-collage__layer--paper {
+    left: 48.5714%;
+    top: 76.6193%;
+    width: 51.4286%;
+    aspect-ratio: 360 / 186;
+    z-index: 7;
+    overflow: hidden;
+    transform: none;
+    filter: drop-shadow(0 0.8571cqw 0.8571cqw rgba(0, 0, 0, 0.25));
+  }
+
+  .hero-collage__layer--paper .hero-collage__img {
+    height: auto;
+  }
+
+  /* ---------- Conteúdo textual (posições do SVG em cqw) ---------- */
+  .hero-collage__content {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    height: auto;
+    display: block;
+    padding: 0;
+    background: transparent;
+    z-index: 40;
+  }
+
+  /* "Sua voz Constrói / a escola" — Inter Tight 600, 71.5px, entrelinha
+     80px. No SVG a linha 1 tem tinta em y 111..163 e a linha 2 em
+     y 192..243; com a métrica da fonte a caixa começa em 97px. */
+  .hero-collage__headline {
+    position: absolute;
+    left: 6.5cqw; /* 45.5px -> tinta em x≈46.5, como no SVG (47) */
+    top: 13.8571cqw; /* 97px */
+    margin: 0;
+    font-family: var(--font-tight), "Inter Tight", sans-serif;
+    font-size: 10.2143cqw; /* 71.5px */
+    font-weight: 600;
+    line-height: 11.4286cqw; /* 80px */
+    letter-spacing: 0;
+    color: #232323;
+    white-space: nowrap;
+  }
+
+  /* "Constrói" usa a mesma grotesca do título (Inter Tight 600, 70px) e
+     o efeito gravado/esculpido do desktop: gradiente recortado no texto
+     e sombras interna e projetada, escaladas com o palco (0.218cqw =
+     1px na arte de 700px). Sobre a faixa de papel. */
+  .hero-collage__highlight {
+    display: inline-block;
+    margin-left: 0;
+    font-family: var(--font-tight), "Inter Tight", sans-serif;
+    font-size: 10cqw; /* 70px */
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0;
+    color: #C95836;
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      transparent 40%,
+      transparent 60%,
+      rgba(0, 0, 0, 0.15) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow:
+      0.218cqw 0.218cqw 0 rgba(255, 255, 255, 0.3),
+      -0.218cqw -0.218cqw 0 rgba(0, 0, 0, 0.2),
+      0.436cqw 0.436cqw 0.872cqw rgba(0, 0, 0, 0.25);
+    vertical-align: baseline;
+  }
+
+  /* A faixa do mock é a do stage (::before); esconde a versão desktop */
+  .hero-collage__highlight::before {
+    display: none;
+  }
+
+  /* Subtítulo: 27px, entrelinha 41px, largura 514px, topo 288px */
+  .hero-collage__subheadline {
+    position: absolute;
+    left: 6.2857cqw; /* 44px */
+    top: 41.1429cqw; /* 288px */
+    width: 73.4286cqw; /* 514px */
+    margin: 0;
+    max-width: none;
+    font-size: 3.8571cqw; /* 27px */
+    line-height: 1.5185; /* 41px */
+    color: #fff8f0;
+  }
+
+  /* CTA: pílulas 250x80 e 196x80, gap 19px, topo 441px */
+  .hero-collage__cta {
+    position: absolute;
+    left: 6.2857cqw; /* 44px */
+    top: 63cqw; /* 441px */
+    width: auto;
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 2.7143cqw; /* 19px */
+  }
+
+  .hero-collage__btn {
+    flex: none;
+    height: 11.4286cqw; /* 80px */
+    padding: 0;
+    border-radius: 9999px;
+    font-size: 3.4286cqw; /* 24px */
+    font-weight: 600;
+    line-height: 1;
+    box-shadow: 0 0.5714cqw 0.5714cqw rgba(0, 0, 0, 0.25);
+  }
+
+  .hero-collage__btn--primary {
+    width: 35.7143cqw; /* 250px */
+    background: #9e2050;
+    border: 0.2857cqw solid #9e2050;
+    color: #fff8f0;
+  }
+
+  .hero-collage__btn--primary:hover,
+  .hero-collage__btn--primary:focus-visible {
+    background: #82183f;
+    border-color: #82183f;
+    box-shadow: 0 0.5714cqw 0.5714cqw rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-collage__btn--secondary {
+    width: 28cqw; /* 196px */
+    background: transparent;
+    color: #fff8f0;
+    border: 0.2857cqw solid var(--color-cream-edge);
+  }
+
+  .hero-collage__btn--secondary:hover,
+  .hero-collage__btn--secondary:focus-visible {
+    background: rgba(255, 228, 201, 0.15);
+    color: #fff8f0;
+    border-color: #fff8f0;
+    box-shadow: 0 0.5714cqw 0.5714cqw rgba(0, 0, 0, 0.3);
+  }
+
+  /* Assinatura manuscrita não faz parte do mock mobile */
+  .hero-collage__signature {
+    display: none;
+  }
+}
+
+/* Respeita quem prefere menos movimento (mantém a estética) */
+@media (prefers-reduced-motion: reduce) {
+  .hero-collage__layer {
+    --scroll-y: 0;
+  }
+
+  .hero-mobile-menu {
+    animation: none;
+  }
+}
